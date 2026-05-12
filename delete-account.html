@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delete Your Account &amp; Data — TenantAlly</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      color: #111827;
+      background: #ffffff;
+    }
+
+    a { color: #1B4F8A; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Header ── */
+    header {
+      background: #1B4F8A;
+      padding: 0 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    }
+    .header-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+      letter-spacing: -0.3px;
+    }
+    nav { display: flex; gap: 4px; flex-wrap: wrap; }
+    nav a {
+      color: rgba(255,255,255,0.82);
+      font-size: 14px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    nav a:hover, nav a.active {
+      color: #ffffff;
+      background: rgba(255,255,255,0.15);
+    }
+
+    /* ── Page header ── */
+    .page-header {
+      background: #FEF2F2;
+      border-bottom: 1px solid #FECACA;
+      padding: 40px 16px 36px;
+    }
+    .page-header-inner {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .page-header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #1B4F8A;
+      margin-bottom: 6px;
+    }
+    .page-header .meta {
+      font-size: 13px;
+      color: #6B7280;
+    }
+
+    /* ── Content ── */
+    .content {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 40px 16px 64px;
+    }
+
+    h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #1B4F8A;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 36px 0 14px;
+    }
+
+    p { margin-bottom: 14px; color: #374151; }
+
+    /* ── Intro box ── */
+    .intro-box {
+      background: #F0F4FA;
+      border-left: 4px solid #1B4F8A;
+      border-radius: 0 10px 10px 0;
+      padding: 18px 20px;
+      margin-bottom: 32px;
+      font-size: 15px;
+      color: #374151;
+      line-height: 1.7;
+    }
+
+    /* ── Data list ── */
+    .data-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 24px;
+    }
+    .data-tag {
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1B4F8A;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 100px;
+    }
+
+    /* ── Methods ── */
+    .methods { display: flex; flex-direction: column; gap: 16px; margin-bottom: 32px; }
+    .method {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      border: 1.5px solid #E5E7EB;
+      border-radius: 12px;
+      padding: 20px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .method:hover {
+      border-color: #1B4F8A;
+      box-shadow: 0 2px 12px rgba(27,79,138,0.08);
+    }
+    .method-number {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      background: #1B4F8A;
+      color: #ffffff;
+      border-radius: 50%;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .method-body { flex: 1; }
+    .method-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 6px;
+    }
+    .method-detail {
+      font-size: 14px;
+      color: #4B5563;
+      line-height: 1.65;
+    }
+    .method-detail code {
+      background: #F3F4F6;
+      border: 1px solid #E5E7EB;
+      border-radius: 5px;
+      padding: 2px 7px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      color: #1B4F8A;
+      word-break: break-all;
+    }
+    .path {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 8px 0 4px;
+      flex-wrap: wrap;
+    }
+    .path-step {
+      background: #1B4F8A;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+    .path-arrow { color: #9CA3AF; font-size: 14px; }
+
+    /* ── Warning ── */
+    .warning {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: #FEF2F2;
+      border: 1.5px solid #FECACA;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 32px;
+    }
+    .warning-icon { flex-shrink: 0; width: 22px; height: 22px; margin-top: 2px; }
+    .warning-text { font-size: 14px; color: #7F1D1D; line-height: 1.65; }
+    .warning-text strong { color: #991B1B; display: block; margin-bottom: 4px; font-size: 15px; }
+
+    /* ── Contact ── */
+    .contact-box {
+      background: #F0F4FA;
+      border-radius: 10px;
+      padding: 20px 22px;
+    }
+    .contact-box p { margin: 0; font-size: 15px; }
+    .contact-box a { font-weight: 600; }
+
+    /* ── Footer ── */
+    footer {
+      background: #111827;
+      padding: 28px 16px;
+      text-align: center;
+    }
+    .footer-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .footer-logo { font-size: 17px; font-weight: 700; color: #ffffff; }
+    .footer-links { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+    .footer-links a { color: rgba(255,255,255,0.55); font-size: 13px; padding: 4px 8px; }
+    .footer-links a:hover { color: #ffffff; text-decoration: underline; }
+    .footer-copy { font-size: 12px; color: rgba(255,255,255,0.35); margin-top: 4px; }
+
+    @media (max-width: 480px) {
+      .page-header h1 { font-size: 23px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Header ── -->
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">TenantAlly</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="delete-account.html" class="active">Delete Account</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ── Page header ── -->
+  <div class="page-header">
+    <div class="page-header-inner">
+      <h1>Delete Your Account &amp; Data</h1>
+      <p class="meta">TenantAlly &nbsp;·&nbsp; Your right to erasure under GDPR</p>
+    </div>
+  </div>
+
+  <!-- ── Content ── -->
+  <div class="content">
+
+    <!-- Intro -->
+    <div class="intro-box">
+      You have the right to delete your TenantAlly account and all associated data at any time.
+      Submitting a deletion request will permanently remove everything we hold about you from
+      our servers, including:
+    </div>
+
+    <div class="data-list">
+      <span class="data-tag">Account &amp; email</span>
+      <span class="data-tag">Profile information</span>
+      <span class="data-tag">Housing issue records</span>
+      <span class="data-tag">Photographs</span>
+      <span class="data-tag">GPS coordinates</span>
+      <span class="data-tag">Contact logs</span>
+      <span class="data-tag">Landlord details</span>
+      <span class="data-tag">Property address</span>
+    </div>
+
+    <!-- Warning -->
+    <div class="warning">
+      <svg class="warning-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"
+          stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="warning-text">
+        <strong>This action is permanent and cannot be undone.</strong>
+        Once your account is deleted, your data cannot be recovered by you or by us. We recommend
+        exporting any complaint letters or photographs you may need before proceeding.
+      </div>
+    </div>
+
+    <!-- Methods -->
+    <h2>How to Request Deletion</h2>
+    <div class="methods">
+
+      <div class="method">
+        <div class="method-number">1</div>
+        <div class="method-body">
+          <div class="method-title">Delete directly in the app</div>
+          <div class="method-detail">
+            Open TenantAlly, tap the profile icon, and navigate to:
+            <div class="path">
+              <span class="path-step">Profile</span>
+              <span class="path-arrow">›</span>
+              <span class="path-step">Delete Account</span>
+            </div>
+            <br>
+            You will be asked to confirm before any deletion takes place. Once confirmed, your
+            account and all associated data are removed immediately and you are signed out of
+            the app. This is the fastest method.
+          </div>
+        </div>
+      </div>
+
+      <div class="method">
+        <div class="method-number">2</div>
+        <div class="method-body">
+          <div class="method-title">Request deletion by email</div>
+          <div class="method-detail">
+            Send an email to <code>privacy@tenantally.co.uk</code> using the email address
+            registered to your TenantAlly account, with the subject line:
+            <br><br>
+            <code>Delete My Account</code>
+            <br><br>
+            We will verify your identity and permanently delete your account and all associated
+            data within <strong>7 days</strong>. You will receive a confirmation email once
+            deletion is complete.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Contact -->
+    <h2>Questions?</h2>
+    <div class="contact-box">
+      <p>
+        If you have any questions about account deletion or your data, contact our privacy team
+        at <a href="mailto:privacy@tenantally.co.uk">privacy@tenantally.co.uk</a>.
+        For a full overview of how we handle your data, see our
+        <a href="privacy.html">Privacy Policy</a>.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">TenantAlly</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="delete-account.html">Delete Account</a>
+        <a href="mailto:hello@tenantally.co.uk">Contact</a>
+      </div>
+      <div class="footer-copy">&copy; 2026 TenantAlly. All rights reserved.</div>
+    </div>
+  </footer>
+
+</body>
+</html>

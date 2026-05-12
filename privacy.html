@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — TenantAlly</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      color: #111827;
+      background: #ffffff;
+    }
+
+    a { color: #1B4F8A; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Header ── */
+    header {
+      background: #1B4F8A;
+      padding: 0 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    }
+    .header-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+      letter-spacing: -0.3px;
+    }
+    nav { display: flex; gap: 4px; flex-wrap: wrap; }
+    nav a {
+      color: rgba(255,255,255,0.82);
+      font-size: 14px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    nav a:hover, nav a.active {
+      color: #ffffff;
+      background: rgba(255,255,255,0.15);
+    }
+
+    /* ── Page header ── */
+    .page-header {
+      background: #F0F4FA;
+      border-bottom: 1px solid #DBEAFE;
+      padding: 40px 16px 36px;
+    }
+    .page-header-inner {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .page-header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #1B4F8A;
+      margin-bottom: 6px;
+    }
+    .page-header .meta {
+      font-size: 13px;
+      color: #6B7280;
+    }
+
+    /* ── Content ── */
+    .content {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 40px 16px 64px;
+    }
+
+    h2 {
+      font-size: 19px;
+      font-weight: 700;
+      color: #1B4F8A;
+      margin: 36px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #DBEAFE;
+    }
+
+    h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #111827;
+      margin: 20px 0 6px;
+    }
+
+    p { margin-bottom: 14px; color: #374151; }
+
+    ul, ol {
+      margin: 0 0 14px 22px;
+      color: #374151;
+    }
+    li { margin-bottom: 6px; line-height: 1.65; }
+
+    /* ── Info box ── */
+    .info-box {
+      background: #F0F4FA;
+      border-left: 4px solid #1B4F8A;
+      border-radius: 0 8px 8px 0;
+      padding: 16px 18px;
+      margin: 20px 0;
+      font-size: 14px;
+      color: #374151;
+    }
+    .info-box strong { color: #1B4F8A; }
+
+    /* ── Rights grid ── */
+    .rights-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 16px 0 20px;
+    }
+    .right-card {
+      border: 1.5px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .right-card h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1B4F8A;
+      margin-bottom: 4px;
+    }
+    .right-card p {
+      font-size: 13px;
+      color: #6B7280;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* ── Contact box ── */
+    .contact-box {
+      background: #F0F4FA;
+      border-radius: 10px;
+      padding: 20px 22px;
+      margin-top: 12px;
+    }
+    .contact-box p { margin: 0; font-size: 15px; }
+    .contact-box a { font-weight: 600; }
+
+    /* ── Footer ── */
+    footer {
+      background: #111827;
+      padding: 28px 16px;
+      text-align: center;
+    }
+    .footer-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .footer-logo { font-size: 17px; font-weight: 700; color: #ffffff; }
+    .footer-links { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+    .footer-links a { color: rgba(255,255,255,0.55); font-size: 13px; padding: 4px 8px; }
+    .footer-links a:hover { color: #ffffff; text-decoration: underline; }
+    .footer-copy { font-size: 12px; color: rgba(255,255,255,0.35); margin-top: 4px; }
+
+    @media (max-width: 500px) {
+      .rights-grid { grid-template-columns: 1fr; }
+      .page-header h1 { font-size: 23px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Header ── -->
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">TenantAlly</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="privacy.html" class="active">Privacy Policy</a>
+        <a href="delete-account.html">Delete Account</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ── Page header ── -->
+  <div class="page-header">
+    <div class="page-header-inner">
+      <h1>Privacy Policy</h1>
+      <p class="meta">TenantAlly &nbsp;·&nbsp; Last updated: May 2026</p>
+    </div>
+  </div>
+
+  <!-- ── Content ── -->
+  <div class="content">
+
+    <div class="info-box">
+      <strong>Summary:</strong> TenantAlly collects only the data necessary to provide the app
+      service. We store it securely in the EU, never sell it, never use it for advertising, and
+      delete it permanently when you close your account.
+    </div>
+
+    <h2>1. Who We Are</h2>
+    <p>
+      TenantAlly ("we", "us", "our") is the operator of the TenantAlly mobile application.
+      We are the data controller for the personal data described in this policy. If you have
+      any questions about how we handle your data, contact us at
+      <a href="mailto:privacy@tenantally.co.uk">privacy@tenantally.co.uk</a>.
+    </p>
+
+    <h2>2. What Personal Data We Collect</h2>
+    <p>We collect the following categories of personal data when you use TenantAlly:</p>
+
+    <h3>Account data</h3>
+    <ul>
+      <li><strong>Email address</strong> — used to create and authenticate your account.</li>
+      <li><strong>Full name</strong> — optionally provided by you in your profile, used to populate complaint letters.</li>
+    </ul>
+
+    <h3>Property and landlord data</h3>
+    <ul>
+      <li><strong>Property address</strong> — the address of your rented home, entered by you.</li>
+      <li><strong>Landlord or letting agent name and email address</strong> — entered by you for use in complaint letters.</li>
+    </ul>
+
+    <h3>Housing issue data</h3>
+    <ul>
+      <li><strong>Issue descriptions</strong> — text descriptions of housing problems you log, including room, category, severity, and dates.</li>
+      <li><strong>Contact history</strong> — records of communications you log between yourself and your landlord, including dates, methods, notes, and responses.</li>
+    </ul>
+
+    <h3>Photographs</h3>
+    <ul>
+      <li><strong>Photos</strong> — images you capture of housing issues using the in-app camera.</li>
+      <li><strong>GPS coordinates</strong> — the location at which a photo was taken, recorded at the time of capture if you grant location permission. Location permission is optional; photos can be taken without it.</li>
+      <li><strong>Timestamp</strong> — the server-verified date and time each photo was stored.</li>
+    </ul>
+
+    <h3>Technical data</h3>
+    <ul>
+      <li>We do not collect device identifiers, analytics data, crash reports, or browsing behaviour. We use no third-party analytics or advertising SDKs.</li>
+    </ul>
+
+    <h2>3. Why We Collect This Data</h2>
+    <p>
+      All data we collect is used solely to provide the TenantAlly service to you. The specific
+      purposes are:
+    </p>
+    <ul>
+      <li>Creating and maintaining your account so you can sign in across devices.</li>
+      <li>Storing your housing issue records, contact logs, and photographs so they are accessible to you.</li>
+      <li>Pre-populating complaint letters with your name, address, and landlord details to save you time.</li>
+      <li>Attaching GPS coordinates and timestamps to photographs to strengthen their evidential value.</li>
+    </ul>
+    <p>
+      The legal basis for processing under the UK GDPR and EU GDPR is <strong>performance of a
+      contract</strong> (Article 6(1)(b)) — processing is necessary to provide the service you
+      have signed up for. Where you have provided optional data such as GPS location, the legal
+      basis is <strong>consent</strong> (Article 6(1)(a)), which you may withdraw at any time
+      via your device settings.
+    </p>
+
+    <h2>4. Where Your Data Is Stored</h2>
+    <p>
+      All data — including your account details, issue records, and photographs — is stored on
+      servers operated by <strong>Supabase Inc.</strong>, our infrastructure provider. Supabase
+      stores data in the <strong>European Union</strong> (EU West region). Supabase acts as a
+      data processor under a Data Processing Agreement and may not use your data for any purpose
+      other than providing the service.
+    </p>
+    <p>
+      Generated PDF complaint letters are created and processed locally on your device and are
+      not transmitted to or stored on our servers unless you choose to share them externally.
+    </p>
+
+    <h2>5. How Long We Retain Your Data</h2>
+    <p>
+      We retain your personal data for as long as your account remains active. When you delete
+      your account — either through the app or by emailing us — all of the following are
+      permanently and irreversibly deleted from our servers:
+    </p>
+    <ul>
+      <li>Your account and authentication credentials</li>
+      <li>Your profile information (name, property address, landlord details)</li>
+      <li>All housing issue records and contact logs</li>
+      <li>All photographs and associated metadata (GPS coordinates, timestamps)</li>
+    </ul>
+    <p>
+      Deletion is permanent. We do not retain backups of deleted account data beyond the
+      standard infrastructure backup window of 7 days, after which deletion is complete
+      across all systems.
+    </p>
+
+    <h2>6. How We Share Your Data</h2>
+    <p>
+      <strong>We do not sell, rent, or trade your personal data to any third party.</strong>
+      We do not use your data for advertising. We have no advertising partners and use no
+      advertising SDKs or tracking pixels.
+    </p>
+    <p>
+      We share data only in the following limited circumstances:
+    </p>
+    <ul>
+      <li><strong>Supabase</strong> — as our infrastructure and storage provider, as described in Section 4. Supabase processes data only as directed by us and is contractually prohibited from using it for any other purpose.</li>
+      <li><strong>Legal obligation</strong> — if we are required to disclose data by law, regulation, or valid legal process, we will do so only to the extent required and will notify you where legally permitted.</li>
+    </ul>
+
+    <h2>7. Your Rights Under GDPR</h2>
+    <p>
+      Under the UK GDPR and EU GDPR you have the following rights regarding your personal data.
+      To exercise any of these rights, email us at
+      <a href="mailto:privacy@tenantally.co.uk">privacy@tenantally.co.uk</a>.
+      We will respond within 30 days.
+    </p>
+    <div class="rights-grid">
+      <div class="right-card">
+        <h4>Right of Access</h4>
+        <p>Request a copy of all personal data we hold about you.</p>
+      </div>
+      <div class="right-card">
+        <h4>Right to Rectification</h4>
+        <p>Ask us to correct inaccurate or incomplete data. You can also update most data directly in the app.</p>
+      </div>
+      <div class="right-card">
+        <h4>Right to Erasure</h4>
+        <p>Request deletion of your account and all associated data. See our <a href="delete-account.html">Delete Account</a> page for details.</p>
+      </div>
+      <div class="right-card">
+        <h4>Right to Portability</h4>
+        <p>Request an export of your data in a structured, machine-readable format.</p>
+      </div>
+      <div class="right-card">
+        <h4>Right to Restrict Processing</h4>
+        <p>Ask us to limit how we use your data in certain circumstances.</p>
+      </div>
+      <div class="right-card">
+        <h4>Right to Object</h4>
+        <p>Object to processing based on legitimate interests, including any future direct marketing.</p>
+      </div>
+    </div>
+    <p>
+      You also have the right to lodge a complaint with the
+      <strong>Information Commissioner's Office (ICO)</strong> at
+      <a href="https://ico.org.uk" target="_blank" rel="noopener">ico.org.uk</a> if you believe
+      your data has been handled unlawfully.
+    </p>
+
+    <h2>8. Cookies and Tracking</h2>
+    <p>
+      The TenantAlly mobile app does not use cookies. This website (<a href="index.html">tenantally.co.uk</a>)
+      is a static informational site and does not use cookies, analytics scripts, or any
+      form of user tracking.
+    </p>
+
+    <h2>9. Children's Privacy</h2>
+    <p>
+      TenantAlly is intended for use by adults aged 18 and over. We do not knowingly collect
+      personal data from anyone under the age of 18. If you believe a child has provided us
+      with personal data, please contact us and we will delete it promptly.
+    </p>
+
+    <h2>10. Changes to This Policy</h2>
+    <p>
+      We may update this privacy policy from time to time. Where changes are material, we will
+      notify you within the app before they take effect. The date at the top of this page
+      reflects when the policy was last revised. Continued use of the app after a policy update
+      constitutes acceptance of the revised terms.
+    </p>
+
+    <h2>11. Contact Us</h2>
+    <p>For any privacy-related queries, data requests, or concerns:</p>
+    <div class="contact-box">
+      <p>
+        Email: <a href="mailto:privacy@tenantally.co.uk">privacy@tenantally.co.uk</a><br>
+        We aim to respond to all privacy requests within <strong>7 days</strong> and will
+        always respond within the 30-day statutory period.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">TenantAlly</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="delete-account.html">Delete Account</a>
+        <a href="mailto:hello@tenantally.co.uk">Contact</a>
+      </div>
+      <div class="footer-copy">&copy; 2026 TenantAlly. All rights reserved.</div>
+    </div>
+  </footer>
+
+</body>
+</html>
